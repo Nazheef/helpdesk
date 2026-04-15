@@ -5,7 +5,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $nama = $_POST["nama"];
     $laporan = $_POST["laporan"];
 
-    $query = "INSERT INTO pengaduan (nama, laporan) VALUES ('$nama', '$laporan')";
+    // FIX DI SINI (name, bukan nama)
+    $query = "INSERT INTO pengaduan (name, laporan) VALUES ('$nama', '$laporan')";
     
     if (mysqli_query($conn, $query)) {
         echo "<div style='color: green;'><b>Sukses</b> Laporan dari <b>$nama</b> telah diterima</div><hr>";
@@ -14,7 +15,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 }
 
-// ambil data
 $result = mysqli_query($conn, "SELECT * FROM pengaduan");
 ?>
 
@@ -46,10 +46,10 @@ $result = mysqli_query($conn, "SELECT * FROM pengaduan");
 
 <form method="POST">
     <label>Nama Lengkap</label><br>
-    <input type="text" name="nama" placeholder="Nama Lengkap" required><br><br>
+    <input type="text" name="nama" required><br><br>
 
     <label>Isi Laporan</label><br>
-    <textarea name="laporan" placeholder="Tulis Kendala Anda Disini" required></textarea><br><br>
+    <textarea name="laporan" required></textarea><br><br>
 
     <button type="submit">Kirim Laporan</button>
 </form>
@@ -62,6 +62,7 @@ $result = mysqli_query($conn, "SELECT * FROM pengaduan");
         <th>No</th>
         <th>Nama Pelapor</th>
         <th>Isi Laporan</th>
+        <th>Aksi</th>
     </tr>
 
     <?php
@@ -70,8 +71,10 @@ $result = mysqli_query($conn, "SELECT * FROM pengaduan");
     ?>
     <tr>
         <td><?php echo $no++; ?></td>
-        <td><?php echo $row['nama']; ?></td>
+        <!-- FIX DI SINI -->
+        <td><?php echo $row['name']; ?></td>
         <td><?php echo $row['laporan']; ?></td>
+        <td><a href="hapus.php?id=<?php echo $row['id']; ?>" onclick="return confirm('Apakah Anda yakin ingin menghapus laporan ini?')">Hapus</a> <a href="edit.php?id=<?php echo $row['id']; ?>">Edit</a></td>
     </tr>
     <?php } ?>
 </table>
