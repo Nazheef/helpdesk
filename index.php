@@ -1,12 +1,21 @@
 <?php
+include 'koneksi.php';
 //cek apakah tombol submit sudah ditekan atau belum
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     //ambil data dari form
     $nama = $_POST["nama"];
     $laporan = $_POST["laporan"];
     
+    $query = "INSERT INTO pengaduan (nama, laporan) VALUES ('$nama', '$laporan')";
+    if (mysqli_query($conn, $query)) {
+
+
+    
     echo "<div style='color: green; <b>Suksess</b>Laporan dari <b>$nama</b> Telah Diterima</div<hr>";
 
+}else{
+    echo "Error:" . mysqli_error($conn);
+}
 }
 ?>
 
